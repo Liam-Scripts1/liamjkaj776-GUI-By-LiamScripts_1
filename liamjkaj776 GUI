@@ -1,0 +1,165 @@
+local ScreenGui = Instance.new("ScreenGui")
+local Main = Instance.new("Frame")
+local Title = Instance.new("TextLabel")
+local Close = Instance.new("TextButton")
+local Minimize = Instance.new("TextButton")
+local Scrolling = Instance.new("ScrollingFrame")
+local UIListLayout = Instance.new("UIListLayout")
+local UIStroke = Instance.new("UIStroke")
+
+ScreenGui.Name = "Square_GUI"
+ScreenGui.ResetOnSpawn = false
+ScreenGui.Parent = game:GetService("CoreGui")
+
+Main.Parent = ScreenGui
+Main.Size = UDim2.new(0, 380, 0, 440)
+Main.Position = UDim2.new(0.3, 0, 0.2, 0)
+Main.BackgroundColor3 = Color3.fromRGB(25,25,25)
+Main.Active = true
+Main.Draggable = true
+
+UIStroke.Thickness = 3
+UIStroke.Color = Color3.fromRGB(170, 0, 255)
+UIStroke.ApplyStrokeMode = Enum.ApplyStrokeMode.Border
+UIStroke.Parent = Main
+
+Title.Parent = Main
+Title.Text = "liamjkaj776 GUI"
+Title.Size = UDim2.new(1, -90, 0, 44)
+Title.Position = UDim2.new(0, 12, 0, 6)
+Title.BackgroundTransparency = 1
+Title.TextColor3 = Color3.fromRGB(170, 0, 255)
+Title.TextScaled = true
+Title.Font = Enum.Font.GothamBold
+
+Close.Parent = Main
+Close.Text = "X"
+Close.Size = UDim2.new(0,44,0,44)
+Close.Position = UDim2.new(1, -50, 0, 6)
+Close.BackgroundColor3 = Color3.fromRGB(35,35,35)
+Close.TextColor3 = Color3.fromRGB(255,70,70)
+Close.Font = Enum.Font.GothamBold
+Close.TextScaled = true
+Close.MouseButton1Click:Connect(function()
+	ScreenGui:Destroy()
+end)
+
+Minimize.Parent = Main
+Minimize.Text = "—"
+Minimize.Size = UDim2.new(0,44,0,44)
+Minimize.Position = UDim2.new(1, -100, 0, 6)
+Minimize.BackgroundColor3 = Color3.fromRGB(35,35,35)
+Minimize.TextColor3 = Color3.fromRGB(230,230,230)
+Minimize.Font = Enum.Font.GothamBold
+Minimize.TextScaled = true
+
+local minimized = false
+Minimize.MouseButton1Click:Connect(function()
+	minimized = not minimized
+	if minimized then
+		Scrolling.Visible = false
+		Main.Size = UDim2.new(0,380,0,60)
+	else
+		Scrolling.Visible = true
+		Main.Size = UDim2.new(0,380,0,440)
+	end
+end)
+
+Scrolling.Parent = Main
+Scrolling.Active = true
+Scrolling.Size = UDim2.new(1, -24, 1, -70)
+Scrolling.Position = UDim2.new(0, 12, 0, 58)
+Scrolling.BackgroundTransparency = 1
+Scrolling.ScrollBarThickness = 6
+
+UIListLayout.Parent = Scrolling
+UIListLayout.SortOrder = Enum.SortOrder.LayoutOrder
+UIListLayout.Padding = UDim.new(0,10)
+
+local function UpdateCanvas()
+	Scrolling.CanvasSize = UDim2.new(0,0,0,UIListLayout.AbsoluteContentSize.Y + 10)
+end
+UIListLayout:GetPropertyChangedSignal("AbsoluteContentSize"):Connect(UpdateCanvas)
+
+local function CreateButton(name, cb)
+	local btn = Instance.new("TextButton")
+	btn.Parent = Scrolling
+	btn.Size = UDim2.new(1, -10, 0, 46)
+	btn.BackgroundColor3 = Color3.fromRGB(40,40,40)
+	btn.TextColor3 = Color3.fromRGB(245,245,245)
+	btn.Font = Enum.Font.GothamBold
+	btn.TextScaled = true
+	btn.Text = name
+	btn.MouseButton1Click:Connect(cb)
+	UpdateCanvas()
+end
+
+task.spawn(function()
+	while task.wait() do
+		Title.TextColor3 = Color3.fromHSV(0.8, 1, 0.5 + 0.5 * math.sin(tick()*2))
+		task.wait(0.05)
+	end
+end)
+
+CreateButton("KTRXX Super Lag", function()
+	loadstring(game:HttpGet("https://pastebin.com/raw/GBmWn4eZ", true))()
+end)
+CreateButton("No Tool Cooldown", function()
+	g = hookfunction(wait, function(seconds) return g(0) end)
+	visualg = hookfunction(wait, function(seconds) return g(0.1) end)
+end)
+CreateButton("Uwuifier", function()
+	loadstring(game:HttpGet("https://rawscripts.net/raw/Universal-Script-Uwuifier-25172"))()
+end)
+CreateButton("LALOL Backdoor Scammer", function()
+	loadstring(game:HttpGet('https://raw.githubusercontent.com/Its-LALOL/LALOL-Hub/main/Backdoor-Scanner/script'))()
+end)
+CreateButton("Polaria FE", function()
+	loadstring(game:HttpGet("https://pastefy.app/JmaD2ivk/raw"))()
+end)
+CreateButton("Telekinesis V5 Tool", function()
+	loadstring(game:HttpGet(('https://pastebin.com/raw/zGU4wsCQ'),true))()
+end)
+CreateButton("Hat Fling (No Collision)", function()
+	loadstring(game:HttpGet('https://gist.githubusercontent.com/1BlueCat/544f7efbe88235666b5b7add65b7344d/raw/f20804bb85542dcc3bc938982e1f05b7ff05cded/FE%2520Hat%2520Fling'))()
+end)
+CreateButton("Fly Gui V3", function()
+	loadstring(game:HttpGet("https://rawscripts.net/raw/Universal-Script-Gui-Fly-v3-37111"))()
+end)
+CreateButton("Bendy Hub", function()
+	loadstring(game:HttpGet("https://raw.githubusercontent.com/ADSKerOffical/Bendy/main/BendyHubX"))()
+end)
+CreateButton("No Gravity Trip Script", function()
+	loadstring(game:HttpGet("https://raw.githubusercontent.com/Rawbr10/Roblox-Scripts/refs/heads/main/0%20Graviy%20Trip%20Universal"))()
+end)
+CreateButton("Usercreated Chat Bypasser", function()
+	loadstring(game:HttpGet("https://raw.githubusercontent.com/randomizedcomponent/UC/refs/heads/main/3307468c285f4fe535fb5d87b4b053e6.lua"))()
+end)
+CreateButton("Nameless Admin", function()
+	loadstring(game:HttpGet("https://raw.githubusercontent.com/FilteringEnabled/NamelessAdmin/main/Source"))()
+end)
+CreateButton("Inf Yield", function()
+	loadstring(game:HttpGet(('https://raw.githubusercontent.com/EdgeIY/infiniteyield/master/source'),true))()
+end)
+CreateButton("Astral Hub", function()
+	loadstring(game:HttpGet("https://raw.githubusercontent.com/Vcsk/AstralHub/main/Main.lua", true))()
+end)
+CreateButton("Than Hub", function()
+	loadstring(game:HttpGet("https://raw.githubusercontent.com/thantzy/thanhub/refs/heads/main/thanv1"))()
+end)
+CreateButton("Fake Wallhop V4", function()
+	loadstring(game:HttpGet("https://raw.githubusercontent.com/ScpGuest666/Random-Roblox-script/refs/heads/main/Roblox%20WallHop%20V4%20script"))()
+end)
+CreateButton("Fake Lag RENZXW", function()
+	loadstring(game:HttpGet("https://raw.githubusercontent.com/RENZXW/RENZXW-SCRIPTS/main/fakeLAGRENZXW.txt"))()
+end)
+CreateButton("Super Ring Parts V4", function()
+	loadstring(game:HttpGet("https://rawscripts.net/raw/Natural-Disaster-Survival-Super-ring-V4-24296"))()
+end)
+CreateButton("Kater Hub", function()
+	loadstring(game:HttpGet("https://raw.githubusercontent.com/Katerhub-Inc/scripts/refs/heads/main/unofficial-Projects/FEHamsterBall.lua"))()
+end)
+CreateButton("Satan Script", function()
+	loadstring(game:HttpGet("https://raw.githubusercontent.com/randomstring0/Qwerty/refs/heads/main/qwerty37.lua"))()
+end)
+
